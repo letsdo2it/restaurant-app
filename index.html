@@ -1,0 +1,466 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Madhuram — Authentic Indian Cuisine</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;800&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --saffron:#e8833a;
+    --deep:#7a1f1f;
+    --cream:#fff8ec;
+    --dark:#2b1a10;
+    --gold:#c9a24a;
+    --muted:#6b5a4a;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:'Poppins',sans-serif;
+    background:var(--cream);
+    color:var(--dark);
+    line-height:1.6;
+  }
+  h1,h2,h3{font-family:'Playfair Display',serif}
+
+  /* NAV */
+  nav{
+    position:fixed;top:0;left:0;right:0;z-index:100;
+    background:rgba(43,26,16,.95);
+    backdrop-filter:blur(8px);
+    padding:14px 6%;
+    display:flex;justify-content:space-between;align-items:center;
+    color:#fff;
+  }
+  .logo{font-family:'Playfair Display',serif;font-size:1.8rem;font-weight:800;color:var(--saffron)}
+  .logo span{color:var(--gold)}
+  .nav-links{display:flex;gap:28px;list-style:none}
+  .nav-links a{color:#fff;text-decoration:none;font-weight:400;font-size:.95rem;transition:color .3s}
+  .nav-links a:hover{color:var(--saffron)}
+  .cart-btn{
+    background:var(--saffron);border:none;color:#fff;
+    padding:8px 18px;border-radius:30px;cursor:pointer;
+    font-weight:500;display:flex;align-items:center;gap:6px;
+    transition:transform .2s;
+  }
+  .cart-btn:hover{transform:scale(1.05)}
+  .cart-count{background:#fff;color:var(--deep);border-radius:50%;padding:2px 8px;font-size:.8rem;font-weight:600}
+  .menu-toggle{display:none;background:none;border:none;color:#fff;font-size:1.6rem;cursor:pointer}
+
+  /* HERO */
+  .hero{
+    min-height:100vh;
+    background:linear-gradient(rgba(43,26,16,.65),rgba(43,26,16,.75)),
+      url('https://images.unsplash.com/photo-1585937421612-70a008356fbe?w=1600') center/cover;
+    display:flex;align-items:center;justify-content:center;
+    text-align:center;color:#fff;padding:0 20px;
+  }
+  .hero-content h1{font-size:clamp(2.5rem,6vw,5rem);margin-bottom:16px;line-height:1.1}
+  .hero-content h1 span{color:var(--saffron)}
+  .hero-content p{font-size:1.15rem;margin-bottom:30px;max-width:600px;margin-inline:auto;opacity:.95}
+  .btn-primary{
+    background:var(--saffron);color:#fff;border:none;
+    padding:14px 36px;border-radius:30px;font-size:1rem;
+    cursor:pointer;font-weight:500;letter-spacing:.5px;
+    transition:all .3s;
+  }
+  .btn-primary:hover{background:var(--deep);transform:translateY(-2px)}
+
+  /* SECTIONS */
+  section{padding:90px 6%}
+  .section-title{text-align:center;margin-bottom:50px}
+  .section-title h2{font-size:2.5rem;color:var(--deep);margin-bottom:8px}
+  .section-title p{color:var(--muted);font-style:italic}
+  .divider{width:60px;height:3px;background:var(--saffron);margin:12px auto}
+
+  /* ABOUT */
+  .about{display:grid;grid-template-columns:1fr 1fr;gap:50px;align-items:center;max-width:1200px;margin:0 auto}
+  .about img{width:100%;border-radius:12px;box-shadow:0 20px 40px rgba(0,0,0,.15)}
+  .about-text h2{font-size:2.2rem;color:var(--deep);margin-bottom:16px}
+  .about-text p{color:var(--muted);margin-bottom:14px}
+  .stats{display:flex;gap:30px;margin-top:24px}
+  .stat{text-align:center}
+  .stat h3{color:var(--saffron);font-size:2rem}
+  .stat span{color:var(--muted);font-size:.9rem}
+
+  /* MENU */
+  #menu{background:#fff}
+  .categories{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin-bottom:40px}
+  .cat-btn{
+    background:transparent;border:2px solid var(--saffron);
+    color:var(--deep);padding:8px 22px;border-radius:30px;
+    cursor:pointer;font-weight:500;transition:all .3s;
+  }
+  .cat-btn.active,.cat-btn:hover{background:var(--saffron);color:#fff}
+  .menu-grid{
+    display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));
+    gap:28px;max-width:1200px;margin:0 auto;
+  }
+  .menu-card{
+    background:var(--cream);border-radius:14px;overflow:hidden;
+    box-shadow:0 6px 20px rgba(0,0,0,.06);
+    transition:transform .3s,box-shadow .3s;
+    display:flex;flex-direction:column;
+  }
+  .menu-card:hover{transform:translateY(-6px);box-shadow:0 14px 30px rgba(0,0,0,.12)}
+  .menu-card img{width:100%;height:200px;object-fit:cover}
+  .menu-card-body{padding:20px;flex:1;display:flex;flex-direction:column}
+  .menu-card h3{font-size:1.3rem;color:var(--deep);margin-bottom:6px}
+  .menu-card .desc{color:var(--muted);font-size:.9rem;margin-bottom:14px;flex:1}
+  .menu-card .bottom{display:flex;justify-content:space-between;align-items:center}
+  .price{color:var(--saffron);font-weight:600;font-size:1.15rem}
+  .add-btn{
+    background:var(--deep);color:#fff;border:none;
+    padding:7px 16px;border-radius:20px;cursor:pointer;
+    font-size:.85rem;transition:background .3s;
+  }
+  .add-btn:hover{background:var(--saffron)}
+  .veg-badge{display:inline-block;width:14px;height:14px;border:2px solid #2a7a2a;padding:2px;margin-right:6px}
+  .veg-badge::after{content:"";display:block;width:6px;height:6px;background:#2a7a2a;border-radius:50%}
+
+  /* CONTACT */
+  #contact{background:var(--dark);color:#fff}
+  #contact .section-title h2{color:#fff}
+  .contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:50px;max-width:1100px;margin:0 auto}
+  .info-item{margin-bottom:22px;display:flex;gap:14px;align-items:flex-start}
+  .info-item .icon{font-size:1.4rem;color:var(--saffron);min-width:30px}
+  .info-item h4{margin-bottom:4px}
+  .info-item p{color:#ccc;font-size:.95rem}
+  .res-form{display:flex;flex-direction:column;gap:14px}
+  .res-form input,.res-form textarea{
+    padding:12px 16px;border:1px solid #444;border-radius:8px;
+    background:rgba(255,255,255,.05);color:#fff;font-family:inherit;
+  }
+  .res-form input::placeholder,.res-form textarea::placeholder{color:#999}
+  .res-form input:focus,.res-form textarea:focus{outline:none;border-color:var(--saffron)}
+
+  /* FOOTER */
+  footer{background:#1a0f08;color:#bbb;text-align:center;padding:30px 20px;font-size:.9rem}
+  footer span{color:var(--saffron)}
+
+  /* CART SIDEBAR */
+  .cart-overlay{
+    position:fixed;inset:0;background:rgba(0,0,0,.5);
+    z-index:200;opacity:0;pointer-events:none;transition:opacity .3s;
+  }
+  .cart-overlay.open{opacity:1;pointer-events:auto}
+  .cart-sidebar{
+    position:fixed;top:0;right:-420px;width:400px;max-width:100%;
+    height:100vh;background:#fff;z-index:201;
+    transition:right .35s ease;display:flex;flex-direction:column;
+    box-shadow:-10px 0 30px rgba(0,0,0,.2);
+  }
+  .cart-sidebar.open{right:0}
+  .cart-header{
+    padding:20px;background:var(--deep);color:#fff;
+    display:flex;justify-content:space-between;align-items:center;
+  }
+  .cart-header h3{font-size:1.4rem}
+  .close-cart{background:none;border:none;color:#fff;font-size:1.5rem;cursor:pointer}
+  .cart-items{flex:1;overflow-y:auto;padding:16px}
+  .cart-item{
+    display:flex;gap:12px;padding:12px 0;border-bottom:1px solid #eee;
+  }
+  .cart-item img{width:60px;height:60px;border-radius:8px;object-fit:cover}
+  .cart-item-info{flex:1}
+  .cart-item-info h4{font-size:.95rem;color:var(--deep);margin-bottom:4px}
+  .cart-item-info .p{color:var(--saffron);font-weight:600;font-size:.9rem}
+  .qty-controls{display:flex;align-items:center;gap:8px;margin-top:6px}
+  .qty-controls button{
+    width:24px;height:24px;border:1px solid var(--saffron);
+    background:#fff;color:var(--saffron);border-radius:4px;cursor:pointer;
+  }
+  .remove-btn{background:none;border:none;color:#c00;cursor:pointer;font-size:.85rem;margin-left:auto}
+  .empty-cart{text-align:center;padding:40px 20px;color:var(--muted)}
+  .cart-footer{padding:20px;border-top:2px solid #eee;background:var(--cream)}
+  .total-row{display:flex;justify-content:space-between;margin-bottom:14px;font-size:1.1rem;font-weight:600}
+  .checkout-btn{
+    width:100%;background:var(--saffron);color:#fff;border:none;
+    padding:14px;border-radius:8px;font-size:1rem;cursor:pointer;font-weight:500;
+    transition:background .3s;
+  }
+  .checkout-btn:hover{background:var(--deep)}
+  .checkout-btn:disabled{background:#ccc;cursor:not-allowed}
+
+  /* TOAST */
+  .toast{
+    position:fixed;bottom:30px;left:50%;transform:translateX(-50%) translateY(100px);
+    background:var(--deep);color:#fff;padding:12px 26px;border-radius:30px;
+    z-index:300;transition:transform .3s;box-shadow:0 6px 20px rgba(0,0,0,.2);
+  }
+  .toast.show{transform:translateX(-50%) translateY(0)}
+
+  /* RESPONSIVE */
+  @media(max-width:800px){
+    .nav-links{
+      position:absolute;top:100%;left:0;right:0;
+      background:var(--dark);flex-direction:column;
+      padding:20px;gap:16px;display:none;
+    }
+    .nav-links.open{display:flex}
+    .menu-toggle{display:block}
+    .about,.contact-grid{grid-template-columns:1fr}
+    section{padding:60px 5%}
+    .section-title h2{font-size:2rem}
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="logo">Madhu<span>ram</span></div>
+  <ul class="nav-links" id="navLinks">
+    <li><a href="#home">Home</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#menu">Menu</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <div style="display:flex;gap:12px;align-items:center">
+    <button class="cart-btn" onclick="toggleCart()">
+      🛒 Cart <span class="cart-count" id="cartCount">0</span>
+    </button>
+    <button class="menu-toggle" onclick="document.getElementById('navLinks').classList.toggle('open')">☰</button>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="home" style="padding-top:0">
+  <div class="hero-content">
+    <h1>Welcome to <span>Madhuram</span></h1>
+    <p>A symphony of authentic Indian flavors, crafted with tradition and served with love. Taste the sweetness of heritage in every bite.</p>
+    <button class="btn-primary" onclick="document.getElementById('menu').scrollIntoView()">Explore Menu</button>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="about">
+    <img src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=800" alt="Restaurant interior"/>
+    <div class="about-text">
+      <h2>Our Story</h2>
+      <div class="divider" style="margin:12px 0"></div>
+      <p>For over two decades, <strong>Madhuram</strong> has been bringing the rich culinary heritage of India to your table. Our name, meaning "sweetness" in Sanskrit, reflects our passion for creating dishes that delight the soul.</p>
+      <p>Every recipe is a tribute to generations of family traditions — slow-cooked curries, tandoor-fired breads, and aromatic biryanis prepared with hand-ground spices and the freshest ingredients.</p>
+      <div class="stats">
+        <div class="stat"><h3>25+</h3><span>Years of Legacy</span></div>
+        <div class="stat"><h3>120+</h3><span>Signature Dishes</span></div>
+        <div class="stat"><h3>50K+</h3><span>Happy Guests</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MENU -->
+<section id="menu">
+  <div class="section-title">
+    <h2>Our Menu</h2>
+    <div class="divider"></div>
+    <p>Handcrafted dishes, unforgettable flavors</p>
+  </div>
+  <div class="categories" id="categories"></div>
+  <div class="menu-grid" id="menuGrid"></div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="section-title">
+    <h2>Visit Us</h2>
+    <div class="divider"></div>
+    <p style="color:#ccc">Reserve your table or drop by for a memorable meal</p>
+  </div>
+  <div class="contact-grid">
+    <div>
+      <div class="info-item"><div class="icon">📍</div><div><h4>Address</h4><p>42 Spice Lane, Heritage District<br/>Bangalore, Karnataka 560001</p></div></div>
+      <div class="info-item"><div class="icon">📞</div><div><h4>Phone</h4><p>+91 98765 43210</p></div></div>
+      <div class="info-item"><div class="icon">✉️</div><div><h4>Email</h4><p>hello@madhuram.com</p></div></div>
+      <div class="info-item"><div class="icon">🕒</div><div><h4>Hours</h4><p>Mon–Sun: 11:00 AM – 11:00 PM</p></div></div>
+    </div>
+    <form class="res-form" onsubmit="submitReservation(event)">
+      <input type="text" placeholder="Your Name" required/>
+      <input type="email" placeholder="Email Address" required/>
+      <input type="tel" placeholder="Phone Number" required/>
+      <input type="date" required/>
+      <textarea rows="3" placeholder="Special requests (optional)"></textarea>
+      <button type="submit" class="btn-primary">Reserve Table</button>
+    </form>
+  </div>
+</section>
+
+<footer>
+  <p>© 2026 <span>Madhuram Restaurant</span> — Crafted with ❤️ and spices.</p>
+</footer>
+
+<!-- CART -->
+<div class="cart-overlay" id="cartOverlay" onclick="toggleCart()"></div>
+<aside class="cart-sidebar" id="cartSidebar">
+  <div class="cart-header">
+    <h3>Your Order</h3>
+    <button class="close-cart" onclick="toggleCart()">✕</button>
+  </div>
+  <div class="cart-items" id="cartItems"></div>
+  <div class="cart-footer">
+    <div class="total-row"><span>Total:</span><span id="cartTotal">₹0</span></div>
+    <button class="checkout-btn" id="checkoutBtn" onclick="checkout()">Proceed to Checkout</button>
+  </div>
+</aside>
+
+<div class="toast" id="toast">Added to cart!</div>
+
+<script>
+  // MENU DATA
+  const menuData = [
+    {id:1,cat:'Starters',name:'Paneer Tikka',desc:'Smoky cottage cheese marinated in yogurt & spices, grilled in tandoor.',price:320,img:'https://images.unsplash.com/photo-1567188040759-fb8a883dc6d8?w=400'},
+    {id:2,cat:'Starters',name:'Samosa Platter',desc:'Crispy pastry filled with spiced potatoes & peas, served with chutneys.',price:180,img:'https://images.unsplash.com/photo-1601050690597-df0568f70950?w=400'},
+    {id:3,cat:'Starters',name:'Chicken 65',desc:'Fiery South Indian fried chicken with curry leaves & green chilies.',price:360,img:'https://images.unsplash.com/photo-1626777552726-4a6b54c97e46?w=400'},
+    {id:4,cat:'Main Course',name:'Butter Chicken',desc:'Tender chicken in a velvety tomato-butter gravy with aromatic spices.',price:420,img:'https://images.unsplash.com/photo-1603894584373-5ac82b2ae398?w=400'},
+    {id:5,cat:'Main Course',name:'Dal Makhani',desc:'Slow-cooked black lentils simmered overnight with cream & butter.',price:280,img:'https://images.unsplash.com/photo-1546833999-b9f581a1996d?w=400'},
+    {id:6,cat:'Main Course',name:'Hyderabadi Biryani',desc:'Fragrant basmati rice layered with marinated meat & saffron.',price:480,img:'https://images.unsplash.com/photo-1563379091339-03b21ab4a4f8?w=400'},
+    {id:7,cat:'Main Course',name:'Palak Paneer',desc:'Fresh spinach purée with soft paneer cubes and gentle spices.',price:300,img:'https://images.unsplash.com/photo-1645177628172-a94c1f96e6db?w=400'},
+    {id:8,cat:'Breads',name:'Butter Naan',desc:'Soft leavened bread brushed with butter, baked in clay oven.',price:70,img:'https://images.unsplash.com/photo-1633945274405-b6c8069047b0?w=400'},
+    {id:9,cat:'Breads',name:'Garlic Naan',desc:'Naan topped with fresh garlic, coriander & melted butter.',price:90,img:'https://images.unsplash.com/photo-1626777553635-4fff6c5f2a7d?w=400'},
+    {id:10,cat:'Breads',name:'Laccha Paratha',desc:'Multi-layered whole wheat paratha, crisp outside, soft within.',price:100,img:'https://images.unsplash.com/photo-1626500155640-2bcaa1bc91cf?w=400'},
+    {id:11,cat:'Desserts',name:'Gulab Jamun',desc:'Golden milk dumplings soaked in rose-cardamom sugar syrup.',price:180,img:'https://images.unsplash.com/photo-1601303516534-bf91d6e7900e?w=400'},
+    {id:12,cat:'Desserts',name:'Rasmalai',desc:'Soft cottage cheese discs in saffron-infused sweetened milk.',price:200,img:'https://images.unsplash.com/photo-1605197584247-aa2f7d1a1b9b?w=400'},
+    {id:13,cat:'Desserts',name:'Kulfi Falooda',desc:'Traditional Indian ice cream with vermicelli & rose syrup.',price:220,img:'https://images.unsplash.com/photo-1570071677473-38f066c2bba8?w=400'},
+    {id:14,cat:'Beverages',name:'Masala Chai',desc:'Aromatic Indian spiced tea brewed with milk & cardamom.',price:80,img:'https://images.unsplash.com/photo-1571658734881-e5d4f1b90d7a?w=400'},
+    {id:15,cat:'Beverages',name:'Mango Lassi',desc:'Creamy yogurt smoothie blended with sweet Alphonso mangoes.',price:160,img:'https://images.unsplash.com/photo-1626200419199-391ae4be7a41?w=400'},
+    {id:16,cat:'Beverages',name:'Fresh Lime Soda',desc:'Zesty lime with soda, a pinch of salt or sugar — your choice.',price:100,img:'https://images.unsplash.com/photo-1513558161293-cdaf765ed2fd?w=400'},
+  ];
+
+  const categories = ['All','Starters','Main Course','Breads','Desserts','Beverages'];
+  let activeCat = 'All';
+  let cart = [];
+
+  // Render categories
+  const catContainer = document.getElementById('categories');
+  categories.forEach(c=>{
+    const btn = document.createElement('button');
+    btn.className = 'cat-btn' + (c==='All'?' active':'');
+    btn.textContent = c;
+    btn.onclick = ()=>{
+      activeCat = c;
+      document.querySelectorAll('.cat-btn').forEach(b=>b.classList.remove('active'));
+      btn.classList.add('active');
+      renderMenu();
+    };
+    catContainer.appendChild(btn);
+  });
+
+  // Render menu
+  function renderMenu(){
+    const grid = document.getElementById('menuGrid');
+    grid.innerHTML = '';
+    const items = activeCat==='All' ? menuData : menuData.filter(i=>i.cat===activeCat);
+    items.forEach(item=>{
+      const card = document.createElement('div');
+      card.className = 'menu-card';
+      card.innerHTML = `
+        <img src="${item.img}" alt="${item.name}" onerror="this.src='https://images.unsplash.com/photo-1565557623262-b51c2513a641?w=400'"/>
+        <div class="menu-card-body">
+          <h3><span class="veg-badge"></span>${item.name}</h3>
+          <p class="desc">${item.desc}</p>
+          <div class="bottom">
+            <span class="price">₹${item.price}</span>
+            <button class="add-btn" onclick="addToCart(${item.id})">Add +</button>
+          </div>
+        </div>`;
+      grid.appendChild(card);
+    });
+  }
+  renderMenu();
+
+  // Cart logic
+  function addToCart(id){
+    const item = menuData.find(i=>i.id===id);
+    const existing = cart.find(i=>i.id===id);
+    if(existing) existing.qty++;
+    else cart.push({...item,qty:1});
+    updateCart();
+    showToast(`${item.name} added!`);
+  }
+  function changeQty(id,delta){
+    const item = cart.find(i=>i.id===id);
+    if(!item) return;
+    item.qty += delta;
+    if(item.qty<=0) cart = cart.filter(i=>i.id!==id);
+    updateCart();
+  }
+  function removeItem(id){
+    cart = cart.filter(i=>i.id!==id);
+    updateCart();
+  }
+  function updateCart(){
+    const container = document.getElementById('cartItems');
+    const countEl = document.getElementById('cartCount');
+    const totalEl = document.getElementById('cartTotal');
+    const checkoutBtn = document.getElementById('checkoutBtn');
+
+    const totalItems = cart.reduce((s,i)=>s+i.qty,0);
+    const totalPrice = cart.reduce((s,i)=>s+i.qty*i.price,0);
+    countEl.textContent = totalItems;
+    totalEl.textContent = '₹'+totalPrice;
+    checkoutBtn.disabled = cart.length===0;
+
+    if(cart.length===0){
+      container.innerHTML = '<div class="empty-cart">🍽️<br/><br/>Your cart is empty.<br/>Add something delicious!</div>';
+      return;
+    }
+    container.innerHTML = cart.map(i=>`
+      <div class="cart-item">
+        <img src="${i.img}" alt="${i.name}"/>
+        <div class="cart-item-info">
+          <h4>${i.name}</h4>
+          <div class="p">₹${i.price*i.price?i.price*i.qty:i.price}</div>
+          <div class="qty-controls">
+            <button onclick="changeQty(${i.id},-1)">−</button>
+            <span>${i.qty}</span>
+            <button onclick="changeQty(${i.id},1)">+</button>
+            <button class="remove-btn" onclick="removeItem(${i.id})">Remove</button>
+          </div>
+        </div>
+      </div>`).join('');
+    // fix price display
+    container.querySelectorAll('.p').forEach((el,idx)=>{
+      el.textContent = '₹' + (cart[idx].price*cart[idx].qty);
+    });
+  }
+  updateCart();
+
+  function toggleCart(){
+    document.getElementById('cartSidebar').classList.toggle('open');
+    document.getElementById('cartOverlay').classList.toggle('open');
+  }
+
+  function checkout(){
+    if(cart.length===0) return;
+    const total = cart.reduce((s,i)=>s+i.qty*i.price,0);
+    alert(`🎉 Thank you for your order!\n\nTotal: ₹${total}\n\nYour order has been placed. We'll have it ready shortly!\n\n— Team Madhuram`);
+    cart = [];
+    updateCart();
+    toggleCart();
+  }
+
+  function submitReservation(e){
+    e.preventDefault();
+    showToast('✓ Reservation confirmed! We look forward to welcoming you.');
+    e.target.reset();
+  }
+
+  let toastTimer;
+  function showToast(msg){
+    const t = document.getElementById('toast');
+    t.textContent = msg;
+    t.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(()=>t.classList.remove('show'),2200);
+  }
+
+  // Close mobile nav on link click
+  document.querySelectorAll('.nav-links a').forEach(a=>{
+    a.addEventListener('click',()=>document.getElementById('navLinks').classList.remove('open'));
+  });
+</script>
+</body>
+</html>
